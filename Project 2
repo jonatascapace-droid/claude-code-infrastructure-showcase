@@ -1,0 +1,501 @@
+diff --git a/index.html b/index.html
+new file mode 100644
+index 0000000..6715ada
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,47 @@
++<!DOCTYPE html>
++<html lang="pt-BR">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title>O Dilema das Redes - Curso Completo</title>
++    <link rel="stylesheet" href="styles.css">
++</head>
++<body>
++    <div class="container">
++        <header>
++            <h1>📱 O Dilema das Redes Sociais</h1>
++            <p class="subtitle">Curso Completo sobre Tecnologia, Psicologia e Sociedade Digital</p>
++            <div class="progress-bar">
++                <div class="progress-fill" id="progressBar"></div>
++            </div>
++            <p class="progress-text" id="progressText">Progresso: 0%</p>
++        </header>
++
++        <nav class="module-nav">
++            <button class="nav-btn active" data-module="0">Introdução</button>
++            <button class="nav-btn" data-module="1">Módulo 1</button>
++            <button class="nav-btn" data-module="2">Módulo 2</button>
++            <button class="nav-btn" data-module="3">Módulo 3</button>
++            <button class="nav-btn" data-module="4">Módulo 4</button>
++            <button class="nav-btn" data-module="5">Módulo 5</button>
++            <button class="nav-btn" data-module="6">Síntese</button>
++        </nav>
++
++        <main id="content">
++            <!-- Conteúdo será carregado dinamicamente -->
++        </main>
++
++        <div class="navigation">
++            <button id="prevBtn" class="btn-secondary">← Anterior</button>
++            <button id="nextBtn" class="btn-primary">Próximo →</button>
++        </div>
++
++        <footer>
++            <p>💡 Curso educacional sobre impacto das tecnologias digitais</p>
++        </footer>
++    </div>
++
++    <script src="course-data.js"></script>
++    <script src="script.js"></script>
++</body>
++</html>
+
+diff --git a/styles.css b/styles.css
+new file mode 100644
+index 0000000..da8d91d
+--- /dev/null
++++ b/styles.css
+@@ -0,0 +1,441 @@
++* {
++    margin: 0;
++    padding: 0;
++    box-sizing: border-box;
++}
++
++:root {
++    --primary-color: #e50914;
++    --secondary-color: #221f1f;
++    --accent-color: #f5f5f1;
++    --text-color: #333;
++    --bg-color: #ffffff;
++    --card-bg: #f9f9f9;
++    --border-color: #ddd;
++    --success-color: #28a745;
++    --warning-color: #ffc107;
++    --danger-color: #dc3545;
++}
++
++body {
++    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
++    line-height: 1.6;
++    color: var(--text-color);
++    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++    min-height: 100vh;
++    padding: 20px;
++}
++
++.container {
++    max-width: 1000px;
++    margin: 0 auto;
++    background: var(--bg-color);
++    border-radius: 15px;
++    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
++    overflow: hidden;
++}
++
++header {
++    background: linear-gradient(135deg, var(--primary-color) 0%, #b20710 100%);
++    color: white;
++    padding: 40px 30px;
++    text-align: center;
++}
++
++header h1 {
++    font-size: 2.5em;
++    margin-bottom: 10px;
++    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
++}
++
++.subtitle {
++    font-size: 1.1em;
++    opacity: 0.95;
++    margin-bottom: 20px;
++}
++
++.progress-bar {
++    width: 100%;
++    height: 8px;
++    background: rgba(255,255,255,0.3);
++    border-radius: 10px;
++    overflow: hidden;
++    margin-top: 20px;
++}
++
++.progress-fill {
++    height: 100%;
++    background: var(--accent-color);
++    width: 0%;
++    transition: width 0.5s ease;
++}
++
++.progress-text {
++    margin-top: 10px;
++    font-size: 0.9em;
++    opacity: 0.9;
++}
++
++.module-nav {
++    display: flex;
++    flex-wrap: wrap;
++    gap: 10px;
++    padding: 20px;
++    background: var(--secondary-color);
++    justify-content: center;
++}
++
++.nav-btn {
++    padding: 10px 20px;
++    border: none;
++    background: rgba(255,255,255,0.1);
++    color: white;
++    border-radius: 5px;
++    cursor: pointer;
++    transition: all 0.3s ease;
++    font-size: 0.95em;
++}
++
++.nav-btn:hover {
++    background: rgba(255,255,255,0.2);
++    transform: translateY(-2px);
++}
++
++.nav-btn.active {
++    background: var(--primary-color);
++    font-weight: bold;
++}
++
++.nav-btn.completed {
++    background: var(--success-color);
++}
++
++main {
++    padding: 40px 30px;
++    min-height: 500px;
++}
++
++.module {
++    animation: fadeIn 0.5s ease;
++}
++
++@keyframes fadeIn {
++    from {
++        opacity: 0;
++        transform: translateY(20px);
++    }
++    to {
++        opacity: 1;
++        transform: translateY(0);
++    }
++}
++
++.module h2 {
++    color: var(--primary-color);
++    font-size: 2em;
++    margin-bottom: 20px;
++    border-bottom: 3px solid var(--primary-color);
++    padding-bottom: 10px;
++}
++
++.module h3 {
++    color: var(--secondary-color);
++    font-size: 1.5em;
++    margin-top: 30px;
++    margin-bottom: 15px;
++}
++
++.module h4 {
++    color: var(--text-color);
++    font-size: 1.2em;
++    margin-top: 20px;
++    margin-bottom: 10px;
++}
++
++.module p {
++    margin-bottom: 15px;
++    text-align: justify;
++}
++
++.module ul, .module ol {
++    margin-left: 30px;
++    margin-bottom: 20px;
++}
++
++.module li {
++    margin-bottom: 10px;
++}
++
++.card {
++    background: var(--card-bg);
++    border-left: 4px solid var(--primary-color);
++    padding: 20px;
++    margin: 20px 0;
++    border-radius: 5px;
++    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
++}
++
++.card.info {
++    border-left-color: #17a2b8;
++    background: #e7f7f9;
++}
++
++.card.warning {
++    border-left-color: var(--warning-color);
++    background: #fff8e1;
++}
++
++.card.danger {
++    border-left-color: var(--danger-color);
++    background: #ffe6e6;
++}
++
++.card.success {
++    border-left-color: var(--success-color);
++    background: #e8f5e9;
++}
++
++.example {
++    background: #f0f7ff;
++    border-left: 4px solid #2196F3;
++    padding: 15px;
++    margin: 20px 0;
++    border-radius: 5px;
++}
++
++.example h4 {
++    color: #2196F3;
++    margin-top: 0;
++}
++
++.exercise {
++    background: #fff3e0;
++    border: 2px solid var(--warning-color);
++    padding: 20px;
++    margin: 25px 0;
++    border-radius: 8px;
++}
++
++.exercise h4 {
++    color: #f57c00;
++    margin-top: 0;
++}
++
++.quiz {
++    background: var(--card-bg);
++    padding: 25px;
++    margin: 25px 0;
++    border-radius: 8px;
++    border: 2px solid var(--border-color);
++}
++
++.quiz-question {
++    font-weight: bold;
++    margin-bottom: 15px;
++    font-size: 1.1em;
++}
++
++.quiz-options {
++    list-style: none;
++    margin-left: 0;
++}
++
++.quiz-option {
++    background: white;
++    padding: 12px;
++    margin: 10px 0;
++    border-radius: 5px;
++    cursor: pointer;
++    border: 2px solid var(--border-color);
++    transition: all 0.3s ease;
++}
++
++.quiz-option:hover {
++    border-color: var(--primary-color);
++    transform: translateX(5px);
++}
++
++.quiz-option.selected {
++    background: #e3f2fd;
++    border-color: #2196F3;
++}
++
++.quiz-option.correct {
++    background: #e8f5e9;
++    border-color: var(--success-color);
++}
++
++.quiz-option.incorrect {
++    background: #ffebee;
++    border-color: var(--danger-color);
++}
++
++.quiz-feedback {
++    margin-top: 15px;
++    padding: 15px;
++    border-radius: 5px;
++    display: none;
++}
++
++.quiz-feedback.show {
++    display: block;
++}
++
++.quiz-feedback.correct {
++    background: #e8f5e9;
++    color: #2e7d32;
++}
++
++.quiz-feedback.incorrect {
++    background: #ffebee;
++    color: #c62828;
++}
++
++.btn-check {
++    background: var(--primary-color);
++    color: white;
++    border: none;
++    padding: 10px 25px;
++    border-radius: 5px;
++    cursor: pointer;
++    font-size: 1em;
++    margin-top: 15px;
++    transition: all 0.3s ease;
++}
++
++.btn-check:hover {
++    background: #b20710;
++    transform: scale(1.05);
++}
++
++.navigation {
++    display: flex;
++    justify-content: space-between;
++    padding: 20px 30px;
++    background: var(--card-bg);
++    border-top: 1px solid var(--border-color);
++}
++
++.btn-primary, .btn-secondary {
++    padding: 12px 30px;
++    border: none;
++    border-radius: 5px;
++    cursor: pointer;
++    font-size: 1em;
++    transition: all 0.3s ease;
++}
++
++.btn-primary {
++    background: var(--primary-color);
++    color: white;
++}
++
++.btn-primary:hover {
++    background: #b20710;
++    transform: translateX(5px);
++}
++
++.btn-secondary {
++    background: var(--secondary-color);
++    color: white;
++}
++
++.btn-secondary:hover {
++    background: #333;
++    transform: translateX(-5px);
++}
++
++.btn-primary:disabled, .btn-secondary:disabled {
++    opacity: 0.5;
++    cursor: not-allowed;
++    transform: none;
++}
++
++footer {
++    background: var(--secondary-color);
++    color: white;
++    text-align: center;
++    padding: 20px;
++    font-size: 0.9em;
++}
++
++.highlight {
++    background: #ffeb3b;
++    padding: 2px 5px;
++    border-radius: 3px;
++    font-weight: bold;
++}
++
++.concept-box {
++    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++    color: white;
++    padding: 20px;
++    border-radius: 8px;
++    margin: 20px 0;
++}
++
++.concept-box h4 {
++    color: white;
++    margin-top: 0;
++}
++
++.timeline {
++    position: relative;
++    padding-left: 30px;
++    margin: 20px 0;
++}
++
++.timeline::before {
++    content: '';
++    position: absolute;
++    left: 0;
++    top: 0;
++    bottom: 0;
++    width: 3px;
++    background: var(--primary-color);
++}
++
++.timeline-item {
++    position: relative;
++    margin-bottom: 20px;
++    padding-left: 20px;
++}
++
++.timeline-item::before {
++    content: '';
++    position: absolute;
++    left: -36px;
++    top: 5px;
++    width: 15px;
++    height: 15px;
++    border-radius: 50%;
++    background: var(--primary-color);
++    border: 3px solid white;
++}
++
++@media (max-width: 768px) {
++    body {
++        padding: 10px;
++    }
++
++    header h1 {
++        font-size: 1.8em;
++    }
++
++    .module-nav {
++        gap: 5px;
++    }
++
++    .nav-btn {
++        padding: 8px 12px;
++        font-size: 0.85em;
++    }
++
++    main {
++        padding: 20px 15px;
++    }
++
++    .navigation {
++        padding: 15px;
++    }
++}
